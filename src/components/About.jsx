@@ -59,7 +59,7 @@ const team = [
     description: 'Backend developer with expertise in modern frameworks'
   },
   {
-    name: 'Krishna Rai',
+    name: 'Krishna Vishwakarma',
     role: 'UI/UX Designer',
     description: 'Creative designer focused on user experience'
   }
