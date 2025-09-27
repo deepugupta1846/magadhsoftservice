@@ -67,11 +67,11 @@ export default function Footer() {
                 </div>
                 <div className="flex items-center space-x-3">
                   <Phone className="w-5 h-5 text-primary-400" />
-                  <span className="text-gray-300">+91 98765 43210</span>
+                  <span className="text-gray-300">+91 9102044359</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <MapPin className="w-5 h-5 text-primary-400" />
-                  <span className="text-gray-300">Patna, Bihar, India</span>
+                  <span className="text-gray-300">Gaya, Bihar, India</span>
                 </div>
               </div>
             </motion.div>
