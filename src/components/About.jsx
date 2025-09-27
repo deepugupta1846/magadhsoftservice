@@ -45,17 +45,17 @@ const achievements = [
 const team = [
   {
     name: 'Deepu Kumar',
-    role: 'Full-Stack Developer',
+    role: 'Sr. Developer',
     description: 'Visionary leader with 8+ years in IT industry'
   },
   {
     name: 'Brajesh Kumar',
-    role: 'Full-Stack Developer',
+    role: 'Sr. Developer',
     description: 'Technical expert specializing in cloud architecture'
   },
   {
     name: 'Gautam Kumar',
-    role: 'Backend Developer',
+    role: 'Sr. Developer',
     description: 'Backend developer with expertise in modern frameworks'
   },
   {
