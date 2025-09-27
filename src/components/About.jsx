@@ -100,7 +100,7 @@ export default function About() {
             </h3>
             <div className="space-y-3 sm:space-y-4 text-gray-600 dark:text-gray-300 text-sm sm:text-base">
               <p>
-                Founded in 2019, Magadh Soft Service began with a simple mission: to bridge the gap 
+                Founded in 2024, Magadh Soft Service began with a simple mission: to bridge the gap 
                 between technology and business needs. What started as a small team of passionate 
                 developers has grown into a comprehensive IT solutions provider.
               </p>
