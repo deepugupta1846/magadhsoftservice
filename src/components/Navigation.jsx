@@ -54,7 +54,7 @@ export default function Navigation() {
             transition={{ delay: 0.2 }}
             className="flex-shrink-0"
           >
-            <h1 className="text-2xl font-bold text-primary-600 dark:text-primary-400">
+            <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-primary-600 dark:text-primary-400">
               Magadh Soft Service
             </h1>
           </motion.div>

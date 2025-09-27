@@ -75,29 +75,30 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16 px-4"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">
             About <span className="text-primary-600 dark:text-primary-400">Magadh Soft Service</span>
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
             We are a leading IT company dedicated to providing innovative digital solutions 
             that help businesses thrive in the modern world.
           </p>
         </motion.div>
 
         {/* Company Story */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center mb-16 sm:mb-20">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
+            className="px-4"
           >
-            <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
+            <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">
               Our Story
             </h3>
-            <div className="space-y-4 text-gray-600 dark:text-gray-300">
+            <div className="space-y-3 sm:space-y-4 text-gray-600 dark:text-gray-300 text-sm sm:text-base">
               <p>
                 Founded in 2019, Magadh Soft Service began with a simple mission: to bridge the gap 
                 between technology and business needs. What started as a small team of passionate 
@@ -122,16 +123,16 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="relative"
+            className="relative px-4"
           >
-            <div className="bg-gradient-to-br from-primary-500 to-secondary-500 rounded-2xl p-8 text-white">
-              <h4 className="text-2xl font-bold mb-4">Our Mission</h4>
-              <p className="text-lg mb-6">
+            <div className="bg-gradient-to-br from-primary-500 to-secondary-500 rounded-2xl p-6 sm:p-8 text-white">
+              <h4 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Our Mission</h4>
+              <p className="text-base sm:text-lg mb-4 sm:mb-6">
                 To empower businesses with innovative technology solutions that drive growth, 
                 efficiency, and success in the digital age.
               </p>
-              <h4 className="text-2xl font-bold mb-4">Our Vision</h4>
-              <p className="text-lg">
+              <h4 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Our Vision</h4>
+              <p className="text-base sm:text-lg">
                 To be the leading IT solutions provider, recognized for our innovation, 
                 reliability, and commitment to client success.
               </p>
