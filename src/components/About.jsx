@@ -9,11 +9,8 @@ import {
   CheckCircle,
   Lightbulb,
   Heart,
-  Globe,
-  ChevronLeft,
-  ChevronRight
+  Globe
 } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
 
 const values = [
   {
@@ -48,17 +45,17 @@ const achievements = [
 const team = [
   {
     name: 'Deepu Kumar',
-    role: 'Sr. Developer',
+    role: 'Full-Stack Developer',
     description: 'Visionary leader with 8+ years in IT industry'
   },
   {
     name: 'Brajesh Kumar',
-    role: 'Sr. Developer',
+    role: 'Full-Stack Developer',
     description: 'Technical expert specializing in cloud architecture'
   },
   {
     name: 'Gautam Kumar',
-    role: 'Sr. Developer',
+    role: 'Backend Developer',
     description: 'Backend developer with expertise in modern frameworks'
   },
   {
@@ -78,32 +75,31 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-12 sm:mb-16 px-4"
+          className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
             About <span className="text-primary-600 dark:text-primary-400">Magadh Soft Service</span>
           </h2>
-          <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
             We are a leading IT company dedicated to providing innovative digital solutions 
             that help businesses thrive in the modern world.
           </p>
         </motion.div>
 
         {/* Company Story */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center mb-16 sm:mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="px-4"
           >
-            <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">
+            <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
               Our Story
             </h3>
-            <div className="space-y-3 sm:space-y-4 text-gray-600 dark:text-gray-300 text-sm sm:text-base">
+            <div className="space-y-4 text-gray-600 dark:text-gray-300">
               <p>
-                Founded in 2024, Magadh Soft Service began with a simple mission: to bridge the gap 
+                Founded in 2019, Magadh Soft Service began with a simple mission: to bridge the gap 
                 between technology and business needs. What started as a small team of passionate 
                 developers has grown into a comprehensive IT solutions provider.
               </p>
@@ -126,16 +122,16 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="relative px-4"
+            className="relative"
           >
-            <div className="bg-gradient-to-br from-primary-500 to-secondary-500 rounded-2xl p-6 sm:p-8 text-white">
-              <h4 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Our Mission</h4>
-              <p className="text-base sm:text-lg mb-4 sm:mb-6">
+            <div className="bg-gradient-to-br from-primary-500 to-secondary-500 rounded-2xl p-8 text-white">
+              <h4 className="text-2xl font-bold mb-4">Our Mission</h4>
+              <p className="text-lg mb-6">
                 To empower businesses with innovative technology solutions that drive growth, 
                 efficiency, and success in the digital age.
               </p>
-              <h4 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Our Vision</h4>
-              <p className="text-base sm:text-lg">
+              <h4 className="text-2xl font-bold mb-4">Our Vision</h4>
+              <p className="text-lg">
                 To be the leading IT solutions provider, recognized for our innovation, 
                 reliability, and commitment to client success.
               </p>
@@ -211,7 +207,7 @@ export default function About() {
           </div>
         </motion.div>
 
-        {/* Team - Carousel with arrows and auto-play */}
+        {/* Team */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -221,108 +217,32 @@ export default function About() {
           <h3 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
             Meet Our Team
           </h3>
-          {/* Carousel viewport */}
-          {(() => {
-            // Local carousel state inside IIFE to keep scope local to this block
-            // eslint-disable-next-line react-hooks/rules-of-hooks
-            const [currentIndex, setCurrentIndex] = useState(team.length)
-            // eslint-disable-next-line react-hooks/rules-of-hooks
-            const [itemsPerView] = useState(4)
-            // eslint-disable-next-line react-hooks/rules-of-hooks
-            const [isAnimating, setIsAnimating] = useState(false)
-            // eslint-disable-next-line react-hooks/rules-of-hooks
-            const [isHovered, setIsHovered] = useState(false)
-            // eslint-disable-next-line react-hooks/rules-of-hooks
-            const slides = useMemo(() => [...team, ...team, ...team], [])
-            // eslint-disable-next-line react-hooks/rules-of-hooks
-            const autoplayRef = useRef(null)
-
-            // eslint-disable-next-line react-hooks/rules-of-hooks
-            // itemsPerView fixed to 4 as requested
-
-            const next = () => {
-              setIsAnimating(true)
-              setCurrentIndex((idx) => idx + 1)
-            }
-            const prev = () => {
-              setIsAnimating(true)
-              setCurrentIndex((idx) => idx - 1)
-            }
-
-            // eslint-disable-next-line react-hooks/rules-of-hooks
-            useEffect(() => {
-              if (isHovered) return
-              autoplayRef.current && clearInterval(autoplayRef.current)
-              autoplayRef.current = setInterval(() => {
-                next()
-              }, 2500)
-              return () => autoplayRef.current && clearInterval(autoplayRef.current)
-            }, [isHovered])
-
-            const handleTransitionEnd = () => {
-              const base = team.length
-              const maxIndex = base * 2 - 1
-              if (currentIndex > maxIndex) {
-                setIsAnimating(false)
-                setCurrentIndex((idx) => idx - base)
-              } else if (currentIndex < base) {
-                setIsAnimating(false)
-                setCurrentIndex((idx) => idx + base)
-              } else {
-                setIsAnimating(false)
-              }
-            }
-
-            const translatePct = -(currentIndex * (100 / itemsPerView))
-
-            return (
-              <div
-                className="relative overflow-hidden"
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {team.map((member, index) => (
+              <motion.div
+                key={member.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -5 }}
+                className="bg-gray-50 dark:bg-gray-700 rounded-xl p-6 text-center hover:shadow-lg transition-all duration-300"
               >
-                {/* Track */}
-                <div
-                  className="flex"
-                  style={{
-                    transform: `translateX(${translatePct}%)`,
-                    transition: isAnimating ? 'transform 600ms ease' : 'none',
-                    width: `${(slides.length * 100) / itemsPerView}%`
-                  }}
-                  onTransitionEnd={handleTransitionEnd}
-                >
-                  {slides.map((member, index) => (
-                    <div key={`${member.name}-${index}`} className="shrink-0 box-border px-2 md:px-3" style={{ width: `${100 / itemsPerView}%` }}>
-                      <div className="bg-gray-50 dark:bg-gray-700 rounded-xl p-6 text-center hover:shadow-lg transition-all duration-300">
-                        <div className="w-20 h-20 bg-primary-100 dark:bg-primary-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                          <Users className="w-10 h-10 text-primary-600 dark:text-primary-400" />
-                        </div>
-                        <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{member.name}</h4>
-                        <p className="text-primary-600 dark:text-primary-400 font-semibold mb-2">{member.role}</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">{member.description}</p>
-                      </div>
-                    </div>
-                  ))}
+                <div className="w-20 h-20 bg-primary-100 dark:bg-primary-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Users className="w-10 h-10 text-primary-600 dark:text-primary-400" />
                 </div>
-
-                {/* Controls */}
-                <button
-                  aria-label="Previous"
-                  onClick={prev}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/80 dark:bg-gray-800/80 hover:bg-white dark:hover:bg-gray-800 shadow p-2 transition"
-                >
-                  <ChevronLeft className="w-5 h-5 text-gray-800 dark:text-gray-200" />
-                </button>
-                <button
-                  aria-label="Next"
-                  onClick={next}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/80 dark:bg-gray-800/80 hover:bg-white dark:hover:bg-gray-800 shadow p-2 transition"
-                >
-                  <ChevronRight className="w-5 h-5 text-gray-800 dark:text-gray-200" />
-                </button>
-              </div>
-            )
-          })()}
+                <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                  {member.name}
+                </h4>
+                <p className="text-primary-600 dark:text-primary-400 font-semibold mb-2">
+                  {member.role}
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-300">
+                  {member.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>
