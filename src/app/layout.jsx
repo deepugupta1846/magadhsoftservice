@@ -22,6 +22,12 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta
+          name="google-site-verification"
+          content="a0OjGHA0BDVYTYVTcooBo3oD0nMHzzihAhRIXLITrNs"
+        />
+      </head>
       <body className={inter.className}>
         <ThemeProvider>
           {children}
