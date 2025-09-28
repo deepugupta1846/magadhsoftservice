@@ -9,8 +9,11 @@ import {
   CheckCircle,
   Lightbulb,
   Heart,
-  Globe
+  Globe,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 const values = [
   {
@@ -208,7 +211,7 @@ export default function About() {
           </div>
         </motion.div>
 
-        {/* Team */}
+        {/* Team - Carousel with arrows and auto-play */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -218,32 +221,108 @@ export default function About() {
           <h3 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
             Meet Our Team
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {team.map((member, index) => (
-              <motion.div
-                key={member.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -5 }}
-                className="bg-gray-50 dark:bg-gray-700 rounded-xl p-6 text-center hover:shadow-lg transition-all duration-300"
+          {/* Carousel viewport */}
+          {(() => {
+            // Local carousel state inside IIFE to keep scope local to this block
+            // eslint-disable-next-line react-hooks/rules-of-hooks
+            const [currentIndex, setCurrentIndex] = useState(team.length)
+            // eslint-disable-next-line react-hooks/rules-of-hooks
+            const [itemsPerView] = useState(4)
+            // eslint-disable-next-line react-hooks/rules-of-hooks
+            const [isAnimating, setIsAnimating] = useState(false)
+            // eslint-disable-next-line react-hooks/rules-of-hooks
+            const [isHovered, setIsHovered] = useState(false)
+            // eslint-disable-next-line react-hooks/rules-of-hooks
+            const slides = useMemo(() => [...team, ...team, ...team], [])
+            // eslint-disable-next-line react-hooks/rules-of-hooks
+            const autoplayRef = useRef(null)
+
+            // eslint-disable-next-line react-hooks/rules-of-hooks
+            // itemsPerView fixed to 4 as requested
+
+            const next = () => {
+              setIsAnimating(true)
+              setCurrentIndex((idx) => idx + 1)
+            }
+            const prev = () => {
+              setIsAnimating(true)
+              setCurrentIndex((idx) => idx - 1)
+            }
+
+            // eslint-disable-next-line react-hooks/rules-of-hooks
+            useEffect(() => {
+              if (isHovered) return
+              autoplayRef.current && clearInterval(autoplayRef.current)
+              autoplayRef.current = setInterval(() => {
+                next()
+              }, 2500)
+              return () => autoplayRef.current && clearInterval(autoplayRef.current)
+            }, [isHovered])
+
+            const handleTransitionEnd = () => {
+              const base = team.length
+              const maxIndex = base * 2 - 1
+              if (currentIndex > maxIndex) {
+                setIsAnimating(false)
+                setCurrentIndex((idx) => idx - base)
+              } else if (currentIndex < base) {
+                setIsAnimating(false)
+                setCurrentIndex((idx) => idx + base)
+              } else {
+                setIsAnimating(false)
+              }
+            }
+
+            const translatePct = -(currentIndex * (100 / itemsPerView))
+
+            return (
+              <div
+                className="relative overflow-hidden"
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
               >
-                <div className="w-20 h-20 bg-primary-100 dark:bg-primary-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Users className="w-10 h-10 text-primary-600 dark:text-primary-400" />
+                {/* Track */}
+                <div
+                  className="flex"
+                  style={{
+                    transform: `translateX(${translatePct}%)`,
+                    transition: isAnimating ? 'transform 600ms ease' : 'none',
+                    width: `${(slides.length * 100) / itemsPerView}%`
+                  }}
+                  onTransitionEnd={handleTransitionEnd}
+                >
+                  {slides.map((member, index) => (
+                    <div key={`${member.name}-${index}`} className="shrink-0 box-border px-2 md:px-3" style={{ width: `${100 / itemsPerView}%` }}>
+                      <div className="bg-gray-50 dark:bg-gray-700 rounded-xl p-6 text-center hover:shadow-lg transition-all duration-300">
+                        <div className="w-20 h-20 bg-primary-100 dark:bg-primary-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                          <Users className="w-10 h-10 text-primary-600 dark:text-primary-400" />
+                        </div>
+                        <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{member.name}</h4>
+                        <p className="text-primary-600 dark:text-primary-400 font-semibold mb-2">{member.role}</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">{member.description}</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                  {member.name}
-                </h4>
-                <p className="text-primary-600 dark:text-primary-400 font-semibold mb-2">
-                  {member.role}
-                </p>
-                <p className="text-sm text-gray-600 dark:text-gray-300">
-                  {member.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+
+                {/* Controls */}
+                <button
+                  aria-label="Previous"
+                  onClick={prev}
+                  className="absolute left-2 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/80 dark:bg-gray-800/80 hover:bg-white dark:hover:bg-gray-800 shadow p-2 transition"
+                >
+                  <ChevronLeft className="w-5 h-5 text-gray-800 dark:text-gray-200" />
+                </button>
+                <button
+                  aria-label="Next"
+                  onClick={next}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/80 dark:bg-gray-800/80 hover:bg-white dark:hover:bg-gray-800 shadow p-2 transition"
+                >
+                  <ChevronRight className="w-5 h-5 text-gray-800 dark:text-gray-200" />
+                </button>
+              </div>
+            )
+          })()}
         </motion.div>
       </div>
     </section>

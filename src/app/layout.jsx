@@ -9,6 +9,9 @@ export const metadata = {
   description: 'Leading IT company providing innovative software solutions, web development, mobile apps, and digital transformation services.',
   keywords: 'IT services, software development, web development, mobile apps, digital solutions',
   authors: [{ name: 'Magadh Soft Service' }],
+  verification: {
+    google: 'a0OjGHA0BDVYTYVTcooBo3oD0nMHzzihAhRIXLITrNs',
+  },
 }
 
 export const viewport = {
