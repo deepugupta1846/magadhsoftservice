@@ -160,18 +160,18 @@ export default function Footer() {
                   </motion.a>
                 ))}
               </div>
-              <div className="bg-gradient-to-r from-primary-600 to-secondary-600 rounded-lg p-4">
-                <h5 className="font-semibold mb-2">Newsletter</h5>
-                <p className="text-sm text-gray-200 mb-3">
+              <div className="bg-gradient-to-r from-primary-600 to-secondary-600 rounded-lg p-4 sm:p-6">
+                <h5 className="font-semibold mb-2 text-lg">Newsletter</h5>
+                <p className="text-sm text-gray-200 mb-4">
                   Subscribe to get updates on our latest services and offers.
                 </p>
-                <div className="flex">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="email"
-                    placeholder="Your email"
-                    className="flex-1 px-3 py-2 bg-white/20 border border-white/30 rounded-l-lg text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-white/50"
+                    placeholder="Enter your email"
+                    className="flex-1 px-3 py-2 sm:py-3 bg-white/20 border border-white/30 rounded-lg sm:rounded-l-lg sm:rounded-r-none text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-white/50 focus:bg-white/30 transition-all duration-200"
                   />
-                  <button className="px-4 py-2 bg-white text-primary-600 rounded-r-lg font-semibold hover:bg-gray-100 transition-colors duration-200">
+                  <button className="px-4 py-2 sm:py-3 bg-white text-primary-600 rounded-lg sm:rounded-l-none sm:rounded-r-lg font-semibold hover:bg-gray-100 transition-colors duration-200 whitespace-nowrap">
                     Subscribe
                   </button>
                 </div>

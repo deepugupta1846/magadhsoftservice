@@ -12,6 +12,22 @@ export const metadata = {
   verification: {
     google: 'a0OjGHA0BDVYTYVTcooBo3oD0nMHzzihAhRIXLITrNs',
   },
+  icons: {
+    icon: '/assets/mss_icon.png',
+    shortcut: '/assets/mss_icon.png',
+    apple: '/assets/mss_icon.png',
+  },
+  openGraph: {
+    title: 'Magadh Soft Service - IT Solutions & Services',
+    description: 'Leading IT company providing innovative software solutions, web development, mobile apps, and digital transformation services.',
+    type: 'website',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Magadh Soft Service - IT Solutions & Services',
+    description: 'Leading IT company providing innovative software solutions, web development, mobile apps, and digital transformation services.',
+  },
 }
 
 export const viewport = {
