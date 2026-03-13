@@ -11,16 +11,26 @@ jobs:
 
     steps:
       - name: Deploy to Server
-        uses: appleboy/ssh-action@master
+        uses: appleboy/ssh-action@v1.0.3
         with:
           host: 80.225.249.233
           username: ubuntu
           key: ${{ secrets.SERVER_SSH_KEY }}
+          port: 22
           script: |
-              cd /home/ubuntu/magadhsoftservice
-              git fetch origin
-              git reset --hard origin/main
-              rm -rf .next
-              npm install
-              npm run build
-              pm2 restart magadhsoftservice
+            cd /home/ubuntu/magadhsoftservice
+
+            echo "Fetching latest code..."
+            git fetch origin
+
+            echo "Resetting to latest commit..."
+            git reset --hard origin/main
+
+            echo "Installing dependencies..."
+            npm install
+
+            echo "Building Next.js..."
+            npm run build
+
+            echo "Restarting PM2..."
+            pm2 restart magadhsoftservice
