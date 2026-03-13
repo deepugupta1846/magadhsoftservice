@@ -62,7 +62,7 @@ const team = [
   //   description: 'Cloud‑native specialist in AWS/Azure, microservices, and CI/CD with a passion for reliability.'
   // },
   {
-    name: 'Gautam Kumar',
+    name: 'Gautam',
     role: 'Sr. Developer',
     description: 'Backend engineer expert in Node.js and databases, optimizing performance and data integrity.'
   },
