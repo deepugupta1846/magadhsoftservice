@@ -56,11 +56,11 @@ const team = [
     role: 'Professional Services ',
     description: 'Professional Services lead focused on client success, solution delivery, and continuous improvement.'
   },
-  {
-    name: 'Brajesh Kumar',
-    role: 'Sr. Developer',
-    description: 'Cloud‑native specialist in AWS/Azure, microservices, and CI/CD with a passion for reliability.'
-  },
+  // {
+  //   name: 'Brajesh Kumar',
+  //   role: 'Sr. Developer',
+  //   description: 'Cloud‑native specialist in AWS/Azure, microservices, and CI/CD with a passion for reliability.'
+  // },
   {
     name: 'Gautam Kumar',
     role: 'Sr. Developer',
